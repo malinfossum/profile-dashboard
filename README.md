@@ -7,7 +7,7 @@ A small Python tool that generates a live dashboard section inside my GitHub pro
 - **Featured projects**: repos I tag with the `featured` topic, plus any passed via `--feature-repo` (e.g. a collaboration in another org), sorted by last-pushed.
 - **Stats**: count of original projects (forks and archived repos excluded) and the
   last-updated date (UTC).
-- **Upstream contributions**: merged PRs authored in repos owned by others, grouped by repo,
+- **Upstream contributions**: merged PRs authored in repos where I am not on the team, grouped by repo,
   with a generated count pill (`--pill-path`).
 - **Star badges**: a small SVG badge next to each upstream repo with at least one star (own
   repos carry none), generated into
@@ -90,6 +90,13 @@ Other flags: `--group KEY=NAME,NAME` assigns featured repos to a purpose group
 `--exclude-owner OWNER` keeps an org's repos out of the upstream-contributions count,
 and `--assets-dir DIR` is where the star badges are written. All are repeatable except
 `--assets-dir`.
+
+Team projects never count as upstream contributions. A PR is dropped when GitHub marks
+me as an owner, member or collaborator on its repo, so a team repo on a teammate's
+account stays out without naming them anywhere. GitHub works this out from my access
+today, not when the PR merged: if an upstream project later makes me a collaborator, its
+PRs drop out too. Org membership is only visible when it is public, so an org where my
+membership is private still needs `--exclude-owner`.
 
 Every project line has to fit on one line of the desktop profile page: the repo name plus
 the first sentence of its GitHub description, 72 characters at most together. A longer

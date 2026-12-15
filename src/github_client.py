@@ -41,11 +41,25 @@ def filter_featured(repos: list[dict]) -> list[dict]:
 
 
 def fetch_merged_upstream_prs(username: str, token: str, exclude_owners: list[str]) -> list[dict]:
-    """Merged PRs authored by the user in repos owned by others."""
+    """Every merged PR authored by the user in repos outside the excluded owners.
+
+    Pages through the search, because team PRs are only filtered out after the
+    fetch and must not crowd real upstream PRs off the first page.
+    """
     owners = {username, *exclude_owners}
     q = f"is:pr is:merged author:{username} " + " ".join(f"-user:{o}" for o in sorted(owners))
     url = f"{API_ROOT}/search/issues"
-    params = {"q": q, "per_page": PAGE_SIZE, "sort": "created", "order": "asc"}
-    response = requests.get(url, headers=_headers(token), params=params, timeout=30)
-    response.raise_for_status()
-    return response.json().get("items", [])
+    items: list[dict] = []
+    page = 1
+    while True:
+        params = {"q": q, "per_page": PAGE_SIZE, "page": page, "sort": "created", "order": "asc"}
+        response = requests.get(url, headers=_headers(token), params=params, timeout=30)
+        response.raise_for_status()
+        data = response.json()
+        if data.get("incomplete_results"):
+            raise RuntimeError("GitHub search timed out and returned partial results.")
+        batch = data.get("items", [])
+        items.extend(batch)
+        if len(batch) < PAGE_SIZE or len(items) >= data.get("total_count", 0):
+            return items
+        page += 1

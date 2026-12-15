@@ -103,6 +103,25 @@ class TestGroupFeatured:
         assert [r["name"] for r in grouped[0][1]] == ["tidsro"]
 
 
+class TestOutsideContributions:
+    def test_drops_team_repos(self):
+        from src.stats import outside_contributions
+
+        items = [
+            {"number": 1, "author_association": "CONTRIBUTOR"},
+            {"number": 2, "author_association": "COLLABORATOR"},
+            {"number": 3, "author_association": "MEMBER"},
+            {"number": 4, "author_association": "OWNER"},
+            {"number": 5, "author_association": "FIRST_TIME_CONTRIBUTOR"},
+        ]
+        assert [i["number"] for i in outside_contributions(items)] == [1, 5]
+
+    def test_keeps_item_without_association(self):
+        from src.stats import outside_contributions
+
+        assert outside_contributions([{"number": 1}]) == [{"number": 1}]
+
+
 class TestGroupPrsByRepo:
     def test_groups_by_repository_url(self):
         from src.stats import group_prs_by_repo

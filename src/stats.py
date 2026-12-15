@@ -56,6 +56,16 @@ def group_featured(
     return grouped, leftovers
 
 
+# GitHub's author_association for repos where I am part of the team.
+# Team projects are not upstream contributions, whoever owns the repo.
+TEAM_ASSOCIATIONS = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
+
+
+def outside_contributions(items: list[dict]) -> list[dict]:
+    """Keep merged-PR search items from repos where I am not on the team."""
+    return [i for i in items if i.get("author_association") not in TEAM_ASSOCIATIONS]
+
+
 def group_prs_by_repo(items: list[dict]) -> dict[str, list[dict]]:
     """Group merged-PR search items by upstream repo full name."""
     by_repo: dict[str, list[dict]] = {}
