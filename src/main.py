@@ -120,7 +120,9 @@ def main(argv: list[str] | None = None) -> int:
         full_name = repo.get("full_name")
         print(f"warning: featured repo '{full_name}' is in no --group; skipped.", file=sys.stderr)
 
-    pr_items = github_client.fetch_merged_upstream_prs(owner, token, args.exclude_owner or [])
+    pr_items = stats.outside_contributions(
+        github_client.fetch_merged_upstream_prs(owner, token, args.exclude_owner or [])
+    )
     by_repo = stats.group_prs_by_repo(pr_items)
     contrib_repos = []
     for full_name, prs in by_repo.items():

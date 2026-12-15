@@ -91,6 +91,10 @@ Other flags: `--group KEY=NAME,NAME` assigns featured repos to a purpose group
 and `--assets-dir DIR` is where the star badges are written. All are repeatable except
 `--assets-dir`.
 
+Team projects never count as upstream contributions. A PR is dropped when GitHub marks
+me as an owner, member or collaborator on its repo, so a team repo on a teammate's
+account stays out without naming them anywhere.
+
 Every project line has to fit on one line of the desktop profile page: the repo name plus
 the first sentence of its GitHub description, 72 characters at most together. A longer
 description fails the run and says how many characters to cut, so the README is never
