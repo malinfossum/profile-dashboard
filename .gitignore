@@ -17,6 +17,6 @@ venv/
 desktop.ini
 Thumbs.db
 
-# Local artefacts
+# Local artifacts
 .env
 *.local

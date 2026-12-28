@@ -32,8 +32,8 @@ MAX_LINE_CHARS = 72
 # two read as one family. SVG has no shrink-to-fit, so the width is measured
 # from the label rather than set once.
 STAR_CAPSULE_HEIGHT = 18
-# HTML's legacy align="middle" centres an image on the text baseline - not on
-# the optical centre of the text, the way CSS vertical-align: middle would. That
+# HTML's legacy align="middle" centers an image on the text baseline - not on
+# the optical center of the text, the way CSS vertical-align: middle would. That
 # left the capsule sitting 4px low. Transparent space below the capsule lifts it
 # by half the padding, so 8px lands it dead on. Measured against GitHub's own
 # rendered HTML, not estimated: see docs/design.md.
@@ -67,9 +67,9 @@ _GLYPH_ADVANCE = {
 }
 _FALLBACK_ADVANCE = 6.042
 
-# Five-point star. cy is 9.477, not 9, because the ink has to be centred and a
-# star's ink is not symmetric about its geometric centre - the single top point
-# reaches further than the two bottom ones. Centring the geometry left the star
+# Five-point star. cy is 9.477, not 9, because the ink has to be centered and a
+# star's ink is not symmetric about its geometric center - the single top point
+# reaches further than the two bottom ones. Centering the geometry left the star
 # sitting ~1px above the digits.
 _STAR_PATH = (
     "M11.00 4.48 L12.29 7.70 L15.76 7.93 L13.09 10.16 L13.94 13.52 "
@@ -79,10 +79,10 @@ _STAR_INK_RIGHT = 15.76
 # Constant space between the star and the number, so every badge reads alike.
 _STAR_TEXT_GAP = 5.0
 _TEXT_X = _STAR_INK_RIGHT + _STAR_TEXT_GAP
-# Matches the star's left inset (6.24), so the pair sits centred.
+# Matches the star's left inset (6.24), so the pair sits centered.
 _PAD_RIGHT = 6.25
-# Digit cap ascent is 7.0 at font-size 11, so this baseline puts the cap centre
-# on y=9 - the capsule's centre line, and the star's ink centre.
+# Digit cap ascent is 7.0 at font-size 11, so this baseline puts the cap center
+# on y=9 - the capsule's center line, and the star's ink center.
 _TEXT_BASELINE = 12.5
 
 
