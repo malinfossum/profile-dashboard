@@ -216,7 +216,7 @@ class TestStarBadge:
         assert renderer.star_badge_width("1") == 31
 
     def test_transparent_padding_lifts_the_capsule(self):
-        # align="middle" centres the image on the baseline, so the capsule is
+        # align="middle" centers the image on the baseline, so the capsule is
         # lifted by half the padding. Losing this silently drops it 4px.
         assert renderer.STAR_BADGE_HEIGHT == renderer.STAR_CAPSULE_HEIGHT + 8
         svg = renderer.render_star_badge_svg(1)
@@ -255,13 +255,13 @@ class TestBadgeAlignment:
         return min(xs), max(xs), min(ys), max(ys)
 
     def test_star_ink_is_centred_on_the_capsule(self):
-        # Not the star's geometric centre - its INK centre. A five-point star
-        # reaches further up than down, so centring the geometry sits it high.
+        # Not the star's geometric center - its INK center. A five-point star
+        # reaches further up than down, so centering the geometry sits it high.
         _, _, top, bottom = self._star_ink_bounds()
         assert round((top + bottom) / 2, 2) == 9.0
 
     def test_digits_share_the_star_centre_line(self):
-        # Digit cap ascent is 7.0 at font-size 11, so the cap centre is
+        # Digit cap ascent is 7.0 at font-size 11, so the cap center is
         # baseline - 3.5. It has to land on the same y=9 as the star.
         assert renderer._TEXT_BASELINE - 7.0 / 2 == 9.0
 
