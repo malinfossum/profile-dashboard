@@ -57,7 +57,7 @@ python -m src.main --repo malinfossum/malinfossum --readme-path ./path/to/README
 
 ## Options in detail
 
-**Groups.** `--group KEY=NAME,NAME` takes the keys `play`, `focus`, `wellbeing`, `momentum` and `love`. The rows follow the order the flags are given. A featured repo in no group is skipped with a warning.
+**Groups.** `--group KEY=NAME,NAME` takes the keys `play`, `focus`, `wellbeing`, `momentum` and `love`. The rows follow the order the flags are given. A featured repo in no group is skipped with a warning, and so is a name that matches no featured repo. A group with no match left gets no row.
 
 **Line length.** Every project line has to fit on one line of the desktop profile page: the repo name plus the first sentence of its GitHub description, 72 characters at most together. A longer one fails the run and says how many characters to cut, so the README is never rewritten with a wrapping line. Only the first sentence is shown, so the rest of the description can be as long as it likes.
 

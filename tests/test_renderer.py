@@ -310,3 +310,8 @@ class TestCompose:
         )
         assert "For everyone" not in block
         assert "oss-merged" not in block
+
+    def test_no_rows_omits_the_table(self):
+        block = renderer.compose([], [], 0, 13, datetime(2026, 8, 20, tzinfo=UTC))
+        assert "<table" not in block
+        assert block == renderer.render_stats_line(13, datetime(2026, 8, 20, tzinfo=UTC))

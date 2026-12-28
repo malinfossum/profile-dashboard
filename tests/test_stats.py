@@ -81,7 +81,7 @@ class TestGroupFeatured:
     def test_groups_follow_spec_order(self):
         from src.stats import group_featured
 
-        grouped, leftovers = group_featured(
+        grouped, leftovers, unknown = group_featured(
             self._repos(), [("focus", ["tidsro", "ignite"]), ("momentum", ["wendhq/wend"])]
         )
         assert [(k, [r["name"] for r in rs]) for k, rs in grouped] == [
@@ -89,18 +89,29 @@ class TestGroupFeatured:
             ("momentum", ["wend"]),
         ]
         assert leftovers == []
+        assert unknown == []
 
     def test_unclaimed_repos_are_leftovers(self):
         from src.stats import group_featured
 
-        grouped, leftovers = group_featured(self._repos(), [("focus", ["tidsro"])])
+        _, leftovers, _ = group_featured(self._repos(), [("focus", ["tidsro"])])
         assert [r["name"] for r in leftovers] == ["ignite", "wend"]
 
-    def test_unknown_name_is_ignored(self):
+    def test_unknown_name_is_reported_with_its_group(self):
         from src.stats import group_featured
 
-        grouped, _ = group_featured(self._repos(), [("focus", ["nope", "tidsro"])])
+        grouped, _, unknown = group_featured(self._repos(), [("focus", ["nope", "tidsro"])])
         assert [r["name"] for r in grouped[0][1]] == ["tidsro"]
+        assert unknown == [("focus", "nope")]
+
+    def test_group_with_only_unknown_names_gets_no_row(self):
+        from src.stats import group_featured
+
+        grouped, _, unknown = group_featured(
+            self._repos(), [("play", ["nope"]), ("focus", ["tidsro"])]
+        )
+        assert [key for key, _ in grouped] == ["focus"]
+        assert unknown == [("play", "nope")]
 
 
 class TestOutsideContributions:

@@ -66,12 +66,13 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def _parse_group_specs(raw: list[str] | None) -> list[tuple[str, list[str]]]:
     specs = []
     for entry in raw or []:
-        key, _, names = entry.partition("=")
+        key, _, raw_names = entry.partition("=")
+        names = [n.strip() for n in raw_names.split(",") if n.strip()]
         if key not in renderer.GROUPS or not names:
             keys = ", ".join(renderer.GROUPS)
             print(f"error: bad --group '{entry}' (keys: {keys}).", file=sys.stderr)
             sys.exit(2)
-        specs.append((key, [n.strip() for n in names.split(",") if n.strip()]))
+        specs.append((key, names))
     return specs
 
 
@@ -115,7 +116,9 @@ def main(argv: list[str] | None = None) -> int:
     extra = [github_client.fetch_repo(name, token) for name in (args.feature_repo or [])]
     featured = stats.most_recent_first(stats.dedupe(github_client.filter_featured(own) + extra))
 
-    grouped, leftovers = stats.group_featured(featured, _parse_group_specs(args.group))
+    grouped, leftovers, unknown = stats.group_featured(featured, _parse_group_specs(args.group))
+    for key, name in unknown:
+        print(f"warning: --group {key}: no featured repo named '{name}'; skipped.", file=sys.stderr)
     for repo in leftovers:
         full_name = repo.get("full_name")
         print(f"warning: featured repo '{full_name}' is in no --group; skipped.", file=sys.stderr)
