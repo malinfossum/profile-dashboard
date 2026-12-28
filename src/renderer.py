@@ -284,8 +284,11 @@ def compose(
     rows = [render_group_row(key, repos) for key, repos in grouped]
     if contrib_repos:
         rows.append(render_contrib_row(contrib_repos, pr_count))
+    stats_line = render_stats_line(repo_count, when)
+    if not rows:
+        return stats_line
     table = '<table align="center">\n' + "\n".join(rows) + "\n</table>"
-    return f"{table}\n\n{render_stats_line(repo_count, when)}"
+    return f"{table}\n\n{stats_line}"
 
 
 def wrap_with_markers(block: str) -> str:
